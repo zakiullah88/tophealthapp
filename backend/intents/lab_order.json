@@ -1,0 +1,23 @@
+{
+    "service": "lab_order",
+    "table": "lab_orders",
+    "intents": [
+        {
+            "name": "lab_order_request",
+            "patterns": [
+                "lab order", "lab test", "order lab", "blood test",
+                "i need lab work", "lab work", "laboratory test",
+                "need a lab order", "request lab test", "lab request",
+                "i need my labs", "get labs done", "lab report",
+                "need lab", "order test"
+            ],
+            "fields": [
+                {"name": "lab_script", "question": "What is name of the lab script you want to order?", "required": true},
+                {"name": "provider", "question": "Which provider is ordering the lab?", "required": true},
+                {"name": "reason", "question": "What is the reason for the lab order?", "required": true}
+            ],
+            "confirmation_template": "Please confirm your lab order:\n- Lab Script: {lab_script}\n- Provider: {provider}\n- Reason: {reason}\n\nDo you confirm? (yes/no)",
+            "success_message": "Your lab order request has been submitted successfully! Our team will contact you shortly for confirmation."
+        }
+    ]
+}

@@ -1,0 +1,40 @@
+{
+    "service": "referral",
+    "table": "referrals",
+    "intents": [
+      {
+        "name": "referral_request",
+        "patterns": [
+          "referral", "need a referral", "referral program",
+          "refer me", "i need referral", "doctor referral",
+          "specialist referral", "get a referral", "request referral",
+          "referral request", "refer to specialist", "need specialist",
+          "see a specialist"
+        ],
+        "fields": [
+          {
+            "name": "refer_from",
+            "question": "Which provider is referring the patient?",
+            "required": true
+          },
+          {
+            "name": "refer_to",
+            "question": "Which provider should the patient be referred to?",
+            "required": true
+          },
+          {
+            "name": "specialty",
+            "question": "What is the specialty of the provider being referred to?",
+            "required": true
+          },
+          {
+            "name": "reason",
+            "question": "What is the reason for the referral?",
+            "required": true
+          }
+        ],
+        "confirmation_template": "Please confirm your referral request:\n- Refer From: {refer_from}\n- Refer To: {refer_to}\n- Specialty: {specialty}\n- Reason: {reason}\n\nDo you confirm? (yes/no)",
+        "success_message": "Your referral request has been submitted successfully! Our team will contact you shortly for confirmation."
+      }
+    ]
+  }

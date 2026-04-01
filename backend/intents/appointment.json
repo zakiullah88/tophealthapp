@@ -1,0 +1,133 @@
+{
+    "service": "appointment",
+    "table": "appointments",
+    "intents": [
+      {
+        "name": "book_appointment",
+        "patterns": [
+          "book appointment",
+          "schedule appointment",
+          "make appointment",
+          "create appointment",
+          "set up appointment",
+          "book a visit",
+          "schedule a visit",
+          "i want to book appointment",
+          "i need appointment",
+          "need to see doctor",
+          "doctor appointment booking",
+          "Can you help me get an appointment",
+          "I want to book an appointment",
+          "Can you please help me book an appointment",
+          ""
+        ],
+        "status": "scheduled",
+        "fields": [
+          {
+            "name": "provider",
+            "question": "Which provider/doctor would you like to see?",
+            "required": true
+          },
+          {
+            "name": "date",
+            "question": "What date?",
+            "required": true,
+            "validate": "date"
+          },
+          {
+            "name": "time",
+            "question": "What time?",
+            "required": true,
+            "validate": "time"
+          },
+          {
+            "name": "reason",
+            "question": "What is the reason for the visit?",
+            "required": true
+          }
+        ],
+        "confirmation_template": "Please confirm your appointment booking:\n- Provider: {provider}\n- Date: {date}\n- Time: {time}\n- Reason: {reason}\n\nDo you confirm? (yes/no)",
+        "success_message": "Your appointment has been booked successfully! Our team will contact you shortly for confirmation."
+      },
+  
+      {
+        "name": "cancel_appointment",
+        "patterns": [
+          "cancel appointment",
+          "cancel my appointment",
+          "delete appointment",
+          "remove appointment",
+          "drop appointment",
+          "i want to cancel appointment"
+        ],
+        "status": "cancelled",
+        "fields": [
+          {
+            "name": "provider",
+            "question": "Which provider/doctor's appointment do you want to cancel?",
+            "required": true
+          },
+          {
+            "name": "date",
+            "question": "What was the appointment date?",
+            "required": true,
+            "validate": "date"
+          },
+          {
+            "name": "time",
+            "question": "What was the appointment time?",
+            "required": true,
+            "validate": "time"
+          },
+          {
+            "name": "reason",
+            "question": "Reason for cancellation?",
+            "required": true
+          }
+        ],
+        "confirmation_template": "Please confirm your appointment cancellation with provider {provider} on {date} at {time} due to {reason}\n\nDo you confirm? (yes/no)",
+        "success_message": "Your appointment cancellation request has been submitted! Our team will contact you shortly."
+      },
+  
+      {
+        "name": "reschedule_appointment",
+        "patterns": [
+          "reschedule appointment",
+          "reschedule my appointment",
+          "change appointment",
+          "change appointment date",
+          "move appointment",
+          "update appointment",
+          "modify appointment",
+          "shift appointment"
+        ],
+        "status": "rescheduled",
+        "fields": [
+          {
+            "name": "provider",
+            "question": "Which provider/doctor's appointment do you want to reschedule?",
+            "required": true
+          },
+          {
+            "name": "date",
+            "question": "What is the new date?",
+            "required": true,
+            "validate": "date"
+          },
+          {
+            "name": "time",
+            "question": "What is the new time?",
+            "required": true,
+            "validate": "time"
+          },
+          {
+            "name": "reason",
+            "question": "Reason for rescheduling?",
+            "required": true
+          }
+        ],
+        "confirmation_template": "Please confirm your appointment reschedule:\n- Provider: {provider}\n- New Date: {date}\n- New Time: {time}\n- Reason: {reason}\n\nDo you confirm? (yes/no)",
+        "success_message": "Your appointment reschedule request has been submitted! Our team will contact you shortly."
+      }
+    ]
+  }

@@ -1,0 +1,33 @@
+{
+    "service": "greetings",
+    "patterns": [
+        "hi", "hello", "hey", "good morning", "good afternoon",
+        "good evening", "howdy", "greetings", "hi there",
+        "hello there", "hey there", "good day", "whats up",
+        "how are you", "hola"
+    ],
+    "responses": [
+        "Hello! Welcome to TopHealth. How can I assist you today?",
+        "Hi there! I'm your TopHealth assistant. What can I help you with?",
+        "Welcome! I can help you with appointments, prescriptions, lab orders, and more. What do you need?",
+        "Hello! How may I help you today?"
+    ],
+    "farewell_patterns": [
+        "bye", "goodbye", "see you", "thanks bye", "thank you bye",
+        "take care", "good night", "see ya", "later"
+    ],
+    "farewell_responses": [
+        "Goodbye! Take care and stay healthy!",
+        "Thank you for using TopHealth. Have a great day!",
+        "Bye! Feel free to reach out anytime you need help."
+    ],
+    "thanks_patterns": [
+        "thank you", "thanks", "thank u", "thx", "appreciate it",
+        "thanks a lot", "many thanks"
+    ],
+    "thanks_responses": [
+        "You're welcome! Is there anything else I can help you with?",
+        "Happy to help! Need anything else?",
+        "Glad I could assist! Let me know if you need anything more."
+    ]
+}

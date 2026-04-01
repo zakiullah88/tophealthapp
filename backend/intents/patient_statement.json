@@ -1,0 +1,25 @@
+{
+    "service": "patient_statement",
+    "table": "patient_statements",
+    "intents": [
+      {
+        "name": "patient_statement_request",
+        "patterns": [
+          "patient statement", "billing statement", "my statement",
+          "i need my statement", "account statement", "bill statement",
+          "request statement", "get my statement", "payment statement",
+          "statement request", "need statement", "view statement"
+        ],
+        "fields": [
+          {
+            "name": "month",
+            "question": "Which month statement do you want?",
+            "required": true,
+            "validate": "month"
+          }
+        ],
+        "confirmation_template": "Please confirm your patient statement request:\n- Month: {month}\n\nDo you confirm? (yes/no)",
+        "success_message": "Your patient statement request has been submitted successfully! Our team will contact you shortly."
+      }
+    ]
+  }

@@ -1,0 +1,20 @@
+{
+    "service": "clinical",
+    "table": "clinical_requests",
+    "intents": [
+        {
+            "name": "clinical_request",
+            "patterns": [
+                "clinical", "clinical request", "clinical service",
+                "clinical question", "clinical inquiry", "clinical support",
+                "clinical assistance", "clinical help", "clinical need",
+                "clinical consultation", "need clinical help"
+            ],
+            "fields": [
+                {"name": "details", "question": "Please describe your clinical request in detail.", "required": true}
+            ],
+            "confirmation_template": "Please confirm your clinical request:\n- Details: {details}\n\nDo you confirm? (yes/no)",
+            "success_message": "Your clinical request has been submitted successfully! Our team will contact you shortly."
+        }
+    ]
+}

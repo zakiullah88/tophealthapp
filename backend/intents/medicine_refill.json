@@ -1,0 +1,23 @@
+{
+    "service": "medicine_refill",
+    "table": "medicine_refills",
+    "intents": [
+        {
+            "name": "medicine_refill_request",
+            "patterns": [
+                "medicine refill", "refill medicine", "refill prescription",
+                "need medicine refill", "prescription refill", "refill my medicine",
+                "i need a refill", "medication refill", "refill medication",
+                "renew prescription", "medicine renewal", "refill",
+                "need my medication", "out of medicine", "medicine running out"
+            ],
+            "fields": [
+                {"name": "medicine_name", "question": "Which medicine needs to be refilled?", "required": true},
+                {"name": "number_of_days", "question": "For how many days do you need the refill? (enter a number)", "required": true, "validate": "integer"},
+                {"name": "provider", "question": "Who is your provider/doctor?", "required": true}
+            ],
+            "confirmation_template": "Please confirm your medicine refill request:\n- Medicine: {medicine_name}\n- Days: {number_of_days}\n- Provider: {provider}\n\nDo you confirm? (yes/no)",
+            "success_message": "Your medicine refill request has been submitted successfully! Our team will contact you shortly for confirmation."
+        }
+    ]
+}

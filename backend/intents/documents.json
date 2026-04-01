@@ -1,0 +1,30 @@
+{
+    "service": "documents",
+    "table": "documents_requests",
+    "intents": [
+      {
+        "name": "request_medical_documents",
+        "patterns": [
+          "request medical documents",
+          "request copy of records",
+          "get copy of my records",
+          "request patient file",
+          "need copy of medical record",
+          "request hospital documents",
+          "request health record copy",
+          "obtain medical record copy",
+          "I need document",
+          "get my patient file"
+        ],
+        "fields": [
+          {
+            "name": "document_type",
+            "question": "What type of document do you need?",
+            "required": true
+          }
+        ],
+        "confirmation_template": "Please confirm your document request:\n- Document Type: {document_type}\n\nDo you confirm? (yes/no)",
+        "success_message": "Your document request has been submitted successfully! Our team will contact you shortly."
+      }
+    ]
+  }

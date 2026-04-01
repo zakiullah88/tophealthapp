@@ -1,0 +1,27 @@
+{
+    "service": "monitoring",
+    "table": "monitoring_requests",
+    "intents": [
+      {
+        "name": "monitoring_request",
+        "patterns": [
+          "monitoring", "monitoring request", "rtm", "rpm", "ccm",
+          "remote therapeutic monitoring", "remote patient monitoring",
+          "chronic care management", "i need rtm", "i need rpm",
+          "i need ccm", "rtm request", "rpm request", "ccm request",
+          "start rtm", "start rpm", "start ccm",
+          "monitoring service", "monitoring program"
+        ],
+        "fields": [
+          {
+            "name": "request_type",
+            "question": "Which monitoring type do you need? (RPM / RTM / CCM)",
+            "required": true,
+            "validate": "monitoring_type"
+          }
+        ],
+        "confirmation_template": "Please confirm your monitoring request:\n- Type: {request_type}\n\nDo you confirm? (yes/no)",
+        "success_message": "Your monitoring request has been submitted successfully! Our team will contact you shortly for confirmation."
+      }
+    ]
+  }

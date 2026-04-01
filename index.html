@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TopHealth Chatbot</title>
+    <style>
+        body {
+            font-family: Arial;
+            max-width: 500px;
+            margin: auto;
+        }
+
+        #chat {
+            height: 400px;
+            overflow-y: auto;
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+        .user { color: blue; }
+        .bot { color: green; }
+        .system { color: gray; font-style: italic; }
+
+        input {
+            width: 75%;
+            padding: 8px;
+        }
+
+        button {
+            padding: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>TopHealth Chatbot</h2>
+
+<div id="chat"></div>
+
+<input type="text" id="message" placeholder="Type message..." />
+<button onclick="sendMessage()">Send</button>
+
+<script>
+    const socket = new WebSocket("ws://192.168.1.64:8000/ws/chat");
+
+    let session_id = null;
+
+    socket.onopen = () => {
+        addMessage("Connected to server", "system");
+    };
+
+    socket.onmessage = (event) => {
+        console.log("RAW:", event.data); // debug
+
+        const data = JSON.parse(event.data);
+
+        // ✅ SESSION
+        if (data.type === "session") {
+            session_id = data.session_id;
+            addMessage("Session started", "system");
+        }
+
+        // ❌ IGNORE typing (no spam)
+        else if (data.type === "typing") {
+            console.log("Bot typing...");
+        }
+
+        // ✅ MAIN BOT RESPONSE
+        else if (data.type === "message") {
+            addMessage("Bot: " + data.reply, "bot");
+        }
+
+        // ✅ ERROR HANDLING
+        else if (data.type === "error") {
+            addMessage("Error: " + data.message, "system");
+        }
+    };
+
+    socket.onerror = (error) => {
+        console.error("WebSocket error:", error);
+        addMessage("Connection error", "system");
+    };
+
+    socket.onclose = () => {
+        addMessage("Disconnected from server", "system");
+    };
+
+    function sendMessage() {
+        const input = document.getElementById("message");
+        const msg = input.value.trim();
+
+        if (!msg) return;
+
+        // ✅ SEND CORRECT FORMAT
+        socket.send(JSON.stringify({
+            message: msg,
+            session_id: session_id
+        }));
+
+        addMessage("You: " + msg, "user");
+
+        input.value = "";
+    }
+
+    function addMessage(text, className) {
+        const chat = document.getElementById("chat");
+
+        const div = document.createElement("div");
+        div.className = className;
+        div.innerText = text;
+
+        chat.appendChild(div);
+        chat.scrollTop = chat.scrollHeight;
+    }
+
+    // ✅ ENTER KEY SUPPORT
+    document.getElementById("message").addEventListener("keypress", function(e) {
+        if (e.key === "Enter") {
+            sendMessage();
+        }
+    });
+</script>
+
+</body>
+</html>
